@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body{
+
+    background:#f5f7fb;
+
+}
+
+.card{
+
+    transition: all .3s ease;
+
+}
+
+.card:hover{
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+
+}
