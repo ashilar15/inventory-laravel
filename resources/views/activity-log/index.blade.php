@@ -112,7 +112,7 @@
 
                     <td>{{ $log->deskripsi }}</td>
 
-                    <td>{{ $log->created_at->format('d/m/Y H:i') }}</td>
+                    <td>{{ $log->created_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }}</td>
                 </tr>
 
             @empty
