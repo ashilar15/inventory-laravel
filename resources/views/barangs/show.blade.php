@@ -141,7 +141,7 @@
             </div>
 
             <div class="col-md-9">
-                {{ $barang->updated_at?->format('d/m/Y H:i') }}
+                {{ $barang->updated_at?->timezone('Asia/Jakarta')->format('d/m/Y H:i') }}
             </div>
 
         </div>

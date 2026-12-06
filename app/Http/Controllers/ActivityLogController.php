@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\ActivityLog;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class ActivityLogController extends Controller
 {
@@ -32,7 +33,13 @@ class ActivityLogController extends Controller
                 return $query->where('aktivitas', $activityFilter);
             })
             ->when($dateFilter, function ($query) use ($dateFilter) {
-                return $query->whereDate('created_at', $dateFilter);
+                // Tanggal yang dipilih adalah tanggal WIB, sedangkan database menyimpan UTC.
+                // Ubah satu hari WIB menjadi rentang waktu UTC.
+                $start = Carbon::parse($dateFilter, 'Asia/Jakarta')->startOfDay()->utc();
+                $end = $start->copy()->addDay();
+
+                return $query->where('created_at', '>=', $start)
+                    ->where('created_at', '<', $end);
             })
             ->latest()
             ->paginate(10)

@@ -16,7 +16,7 @@
 
     <div class="text-end">
         <span class="badge bg-primary fs-6">
-            {{ now()->format('d M Y') }}
+            {{ now()->timezone('Asia/Jakarta')->format('d M Y') }}
         </span>
     </div>
 
