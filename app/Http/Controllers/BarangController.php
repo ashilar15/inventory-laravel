@@ -186,11 +186,20 @@ class BarangController extends Controller
             // 5. Update data barang ke database
             $barang->update($data);
 
+            // Susun deskripsi sesuai perubahan
+            $deskripsi = $namaLama !== $barang->nama_barang
+                ? "Mengubah barang {$namaLama} menjadi {$barang->nama_barang}"
+                : "Mengubah barang {$namaLama}";
+
+            if (isset($data['gambar'])) {
+                $deskripsi .= ' (gambar diperbarui)';
+            }
+
             // 6. Catat Activity Log
             ActivityLog::create([
                 'user_id' => Auth::id(),
                 'aktivitas' => 'update',
-                'deskripsi' => "Mengubah barang {$namaLama} menjadi {$barang->nama_barang}",
+                'deskripsi' => $deskripsi,
             ]);
         });
 
