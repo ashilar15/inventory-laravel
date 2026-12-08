@@ -2,6 +2,22 @@
 
 @section('content')
 
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <div>
+        <h2 class="fw-bold mb-0">
+            <i class="bi bi-clock-history"></i>
+            Activity Log
+        </h2>
+
+        <small class="text-muted">
+            Riwayat aktivitas pengguna di aplikasi
+        </small>
+    </div>
+
+</div>
+
+<hr>
 {{-- Form Filter Activity Log --}}
 <form action="{{ route('activity-log.index') }}" method="GET" class="mb-4">
     <div class="row g-2 align-items-end">
@@ -48,21 +64,6 @@
     </div>
 </form>
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-
-    <div>
-        <h2 class="fw-bold mb-0">
-            <i class="bi bi-clock-history"></i>
-            Activity Log
-        </h2>
-
-        <small class="text-muted">
-            Riwayat aktivitas pengguna di aplikasi
-        </small>
-    </div>
-
-</div>
-
 <div class="table-responsive">
 
     <table class="table table-bordered table-hover align-middle">
@@ -82,7 +83,7 @@
             @forelse ($logs as $log)
 
                 <tr>
-                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $logs->firstItem() + $loop->index }}</td>
 
                     <td>
                         {{ $log->user->name ?? 'User Terhapus' }}
