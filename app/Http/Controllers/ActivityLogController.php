@@ -46,7 +46,9 @@ class ActivityLogController extends Controller
             ->withQueryString(); // Agar filter tidak hilang saat klik pagination
 
         // 3. Ambil daftar user untuk dropdown
-        $users = User::select('id', 'name')->get();
+        $users = User::select('id', 'name')
+            ->whereIn('id', ActivityLog::select('user_id'))
+            ->get();
 
         return view('activity-log.index', compact('logs', 'users'));
     }
