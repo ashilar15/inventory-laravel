@@ -74,17 +74,17 @@
 </form>
 
 @if(auth()->user()->role === 'admin')
-<p>
-    <a href="{{ route('barang.create') }}" class="btn btn-primary mb-3">
-        <i class="bi bi-plus-circle"></i>
-        + Tambah Barang
-    </a>
+    <div class="d-flex gap-2 mb-3">
+        <a href="{{ route('barang.create') }}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i>
+            Tambah Barang
+        </a>
 
-    <a href="{{ route('barang.pdf', request()->query()) }}" class="btn btn-danger">
-        <i class="bi bi-file-earmark-pdf"></i>
+        <a href="{{ route('barang.pdf', request()->query()) }}" class="btn btn-danger">
+            <i class="bi bi-file-earmark-pdf"></i>
         Export PDF
-    </a>
-</p>
+        </a>
+    </div>
 @endif
 
 <div class="table-responsive">
@@ -182,7 +182,7 @@
         @forelse ($barangs as $barang)
 
         <tr>
-            <td>{{ $loop->iteration }}</td>
+            <td>{{ $barangs->firstItem() + $loop->index }}</td>
             
             <td class="text-center">
                 @if($barang->gambar)
