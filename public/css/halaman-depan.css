@@ -1,0 +1,241 @@
+/* Tampilan halaman welcome dan autentikasi.
+   Warna mengikuti aplikasi: navbar gelap, biru Bootstrap, latar #f5f7fb. */
+
+:root {
+    --tinta: #212529;
+    --kertas: #f5f7fb;
+    --kardus: #d9ab6b;
+    --lakban: #b9864a;
+    --tiang: #59616b;
+}
+
+body.depan,
+body.halaman-auth {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--tinta);
+}
+
+body.depan { background: var(--kertas); }
+body.halaman-auth { background: #fff; }
+
+.merek {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--tinta);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.merek i { color: var(--lakban); font-size: 1.35rem; }
+.merek:hover { color: var(--tinta); }
+.merek-terang,
+.merek-terang:hover { color: #fff; }
+.merek-terang i { color: var(--kardus); }
+
+.judul-besar {
+    font-weight: 800;
+    font-size: clamp(2.25rem, 4.6vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+}
+
+.btn {
+    border-radius: 10px;
+    font-weight: 700;
+    padding: .7rem 1.25rem;
+}
+
+/* ---------- Rak stok ---------- */
+
+.panel-rak {
+    background: var(--tinta);
+    color: #fff;
+    border-radius: 24px;
+    padding: 2rem 1.75rem;
+}
+
+.rak {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rak-tingkat {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7.5rem;
+    column-gap: 1.25rem;
+    align-items: end;
+}
+
+.rak-isi {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 104px;
+    padding: 0 12px;
+    border-bottom: 7px solid var(--tiang);
+    border-left: 7px solid var(--tiang);
+    border-right: 7px solid var(--tiang);
+}
+
+.rak-label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .3rem;
+}
+
+.rak-label small { color: #c3c9d0; }
+
+.tumpukan {
+    display: flex;
+    flex: 0 1 var(--w);
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+    gap: 3px;
+    min-width: 0;
+}
+
+.kardus {
+    position: relative;
+    display: block;
+    height: var(--h);
+    background: var(--kardus);
+    border-radius: 4px 4px 1px 1px;
+    animation: turun .5s cubic-bezier(.25, .8, .35, 1.25) backwards;
+    animation-delay: calc(var(--i) * 80ms);
+}
+
+/* lakban */
+.kardus::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 24%;
+    height: 38%;
+    transform: translateX(-50%);
+    background: var(--lakban);
+}
+
+/* label kiriman */
+.kardus::after {
+    content: "";
+    position: absolute;
+    left: 14%;
+    bottom: 16%;
+    width: 30%;
+    height: 5px;
+    background: #fff;
+    opacity: .75;
+}
+
+.slot-kosong {
+    flex: 0 1 64px;
+    height: 56px;
+    border: 2px dashed #8b939d;
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+}
+
+@keyframes turun {
+    from { opacity: 0; transform: translateY(-22px); }
+}
+
+/* ---------- Halaman welcome ---------- */
+
+.depan-atas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+}
+
+.depan-atas .btn { padding: .45rem .9rem; }
+
+.depan-hero { padding: 1.5rem 0 3.5rem; }
+
+.depan-hero p {
+    font-size: 1.1rem;
+    color: #55606b;
+    max-width: 32rem;
+}
+
+.depan-fitur {
+    border-top: 1px solid #dde2ea;
+    padding-top: 2.5rem;
+}
+
+.depan-fitur h2 { font-size: 1.25rem; font-weight: 800; }
+.depan-fitur h3 { font-size: 1rem; font-weight: 700; }
+.depan-fitur i { font-size: 1.6rem; color: #0d6efd; }
+.depan-fitur p { color: #55606b; margin-bottom: 0; }
+
+/* ---------- Halaman autentikasi ---------- */
+
+.auth {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.auth-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 2rem clamp(1.5rem, 4vw, 3.5rem);
+    background: var(--tinta);
+    color: #fff;
+}
+
+.auth-slogan {
+    font-weight: 800;
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    max-width: 15ch;
+    margin: 0;
+}
+
+.auth-isi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1.5rem;
+}
+
+.auth-kotak { width: 100%; max-width: 23rem; }
+.auth-kotak h1 { font-weight: 800; letter-spacing: -.02em; }
+.auth-kotak .form-label { font-weight: 600; margin-bottom: .35rem; }
+
+.auth-kotak .form-control {
+    border-radius: 10px;
+    padding: .65rem .9rem;
+}
+
+@media (max-width: 991.98px) {
+    .auth { display: block; }
+    .auth-panel { padding: 1.1rem 1.5rem; }
+    .auth-panel .auth-slogan,
+    .auth-panel .rak { display: none; }
+}
+
+@media (max-width: 575.98px) {
+    .panel-rak { padding: 1.5rem 1rem; }
+    .depan-atas .merek { font-size: 1rem; }
+    .depan-atas .btn { padding: .35rem .6rem; }
+    .rak-tingkat { grid-template-columns: minmax(0, 1fr) 6.75rem; column-gap: .75rem; }
+    .rak-isi { padding: 0 6px; gap: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kardus { animation: none; }
+}
